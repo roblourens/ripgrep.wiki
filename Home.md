@@ -25,6 +25,11 @@ We need to build both 32 and 64-bit for Windows. It also needs to be statically 
 - Run `cargo build --release --target=x86_64-pc-windows-msvc` to build 64-bit
 - Done!
 
+**Useful Windows scripts**
+
+- `dumpbin /headers rg.exe` - Check whether a binary is built for 32-bit or 64-bit
+- `dumpbin /dependents rg.exe` - Check whether a binary is statically compiled - it should not depend on VCRUNTIME140.dll
+
 ### Linux
 On Linux we need to build 64-bit, 32-bit, and ARM. These steps assume that your Linux install is 64-bit.
 
