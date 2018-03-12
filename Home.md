@@ -48,3 +48,12 @@ On Linux we need to build 64-bit, 32-bit, and ARM. These steps assume that your 
     ```
   - Build: `cargo build --release --target=arm-unknown-linux-gnueabihf`
   - To strip symbols, you'll need to run `arm-linux-gnueabi-strip ./rg` instead of using `strip`.
+- To build aarch64 (64-bit ARM), add the aarch64 target: `rustup target add aarch64-unknown-linux-gnu`
+  - Install tools: `sudo apt-get install gcc-4.8-aarch64-linux-gnu`
+  - Create a file at `.cargo/config`:
+    ```toml
+    [target.aarch64-unknown-linux-gnu]
+    linker = "aarch64-linux-gnu-gcc-4.8"
+    ```
+  - Build: `cargo build --release --target=aarch64-unknown-linux-gnu`
+  - To strip symbols, you'll need to run `aarch64-linux-gnu-strip ./rg` instead of using `strip`.
