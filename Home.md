@@ -12,6 +12,8 @@
 
 Start by installing Rust and following the directions at https://github.com/roblourens/ripgrep#building - it's generally very easy. `cargo build --release` will leave the resulting binary at `./target/release/rg`.
 
+> **Note**: Once you have followed the setup steps, you can use the build scripts at https://github.com/roblourens/vscode-ripgrep/blob/master/tools/. Leaving the full manual steps here for reference.
+
 ### Mac OS
 Nothing special.
 
