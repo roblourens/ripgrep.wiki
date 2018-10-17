@@ -33,20 +33,24 @@ We need to build both 32 and 64-bit for Windows. It also needs to be statically 
 - `dumpbin /dependents rg.exe` - Check whether a binary is statically linked - it should not depend on VCRUNTIME140.dll
 
 ### Linux
-On Linux we need to build 64-bit, 32-bit, and ARM. These steps assume that your Linux install is 64-bit.
+On Linux we need to build 64-bit, 32-bit, and ARM. These steps assume that your Linux OS is 64-bit.
 
 - To build 64-bit, add a new target: `rustup target add x86_64-unknown-linux-musl`
   - Then build with that target: `cargo build --release --target=x86_64-unknown-linux-musl` to produce a statically-linked binary.
 - To build 32-bit, first add the Rust target: `rustup target add i686-unknown-linux-musl`
+  - `sudo apt-get install musl-tools`
   - Then ensure you have the 32-bit libraries you need for GCC: `sudo apt-get install gcc-multilib`
   - Then ensure that GCC uses the stuff you just installed: `export CFLAGS=-m32`
   - Finally, `cargo build --release --target=i686-unknown-linux-musl`
 - To build ARM, add the ARM target: `rustup target add arm-unknown-linux-gnueabihf`
-  - Install a bunch of stuff: `sudo apt-get install binutils-arm-linux-gnueabi gcc-4.8-arm-linux-gnueabihf`
+  - Install a bunch of stuff: `sudo apt-get install binutils-arm-linux-gnueabi gcc-4.8-arm-linux-gnueabihf gcc-arm-linux-gnueabihf`
   - Create a file at `.cargo/config` with the following contents:
     ```toml
-    [target.arm-unknown-linux-gnueabihf]
-      linker = "arm-linux-gnueabihf-gcc-4.8"
+[target.arm-unknown-linux-gnueabihf]
+  linker = "arm-linux-gnueabihf-gcc-4.8"
+  
+[target.aarch64-unknown-linux-gnu]
+  linker = "aarch64-linux-gnu-gcc-4.8"
     ```
   - Build: `cargo build --release --target=arm-unknown-linux-gnueabihf`
   - To strip symbols, you'll need to run `arm-linux-gnueabi-strip ./rg` instead of using `strip`.
