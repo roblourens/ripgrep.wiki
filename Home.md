@@ -1,3 +1,5 @@
+> Note - this is now obsolete. See microsoft/ripgrep-prebuilt
+
 # How to update ripgrep for VS Code
 
 - Clone ripgrep and checkout the latest release tag (from upstream)
